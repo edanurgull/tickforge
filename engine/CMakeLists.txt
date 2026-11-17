@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.20)
+project(TickForgeEngine CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+add_library(tickforge_core src/add.cpp)
+target_include_directories(tickforge_core PUBLIC include)
+
+add_executable(test_add tests/test_add.cpp)
+target_link_libraries(test_add PRIVATE tickforge_core)
+
+enable_testing()
+add_test(NAME AddTest COMMAND test_add)

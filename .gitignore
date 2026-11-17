@@ -1,0 +1,4 @@
+# Derleme ve geçici build klasörlerini yoksay
+engine/build/
+build/
+.DS_Store
