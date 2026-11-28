@@ -1,0 +1,14 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg17
+    container_name: tickforge-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: tickforge
+    volumes:
+      - tickforge-pgdata:/var/lib/postgresql/data
+
+volumes:
+  tickforge-pgdata:
+    name: tickforge-pgdata
