@@ -12,3 +12,7 @@ target_link_libraries(test_add PRIVATE tickforge_core)
 
 enable_testing()
 add_test(NAME AddTest COMMAND test_add)
+
+add_executable(test_order tests/test_order.cpp)
+target_link_libraries(test_order PRIVATE tickforge_core)
+add_test(NAME test_order COMMAND test_order)
