@@ -31,8 +31,44 @@ int main (){
     assert(book.best_bid() == 23050);
 
 
+    {
+    OrderBook book;
+    book.add_order(Order{10, Side:: Sell, 23060, 200});
+    book.add_order(Order{11, Side:: Sell, 23070, 150});
+    book.add_order(Order{12, Side:: Sell, 23080, 300});
 
-    return 0;
+    auto trades = book.submit(Order{20, Side::Buy, 23070, 250});
+
+    assert(trades.size() == 2 );
+    assert(trades[0].sell_id == 10);
+    assert(trades[0].price == 23060);
+    assert(trades[0].quantity == 200);
+    assert(trades[1].sell_id == 11);
+    assert(trades[1].price == 23070);
+    assert(trades[1].quantity == 50);
+    assert(book.best_ask() == 23070);
+    assert(!book.best_bid().has_value());
+    }
+
+    {
+        OrderBook book;
+        book.add_order(Order{10, Side::Sell, 23060, 200});
+        book.add_order(Order{11, Side::Sell, 23070, 150});
+        book.add_order(Order{12, Side::Sell, 23080, 300});
+
+        auto trades = book.submit(Order{30, Side::Buy, 23075, 400});
+
+        assert(trades.size() == 2);
+        assert(book.best_ask() == 23080);
+        assert(book.best_bid() == 23075);
+
+    }
+
+
+
+        return 0;
     
-
 }
+
+
+
