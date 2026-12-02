@@ -48,6 +48,12 @@ int main (){
     assert(trades[1].quantity == 50);
     assert(book.best_ask() == 23070);
     assert(!book.best_bid().has_value());
+
+        auto more =  book.submit(Order{21, Side::Buy, 23070, 150});
+        assert(more.size() == 1);
+        assert(more[0].sell_id == 11);
+        assert(more[0].quantity == 100);
+
     }
 
     {
@@ -63,6 +69,8 @@ int main (){
         assert(book.best_bid() == 23075);
 
     }
+
+      
 
 
 
