@@ -19,7 +19,7 @@ project to test that instead of just reading about it.
 - [x] Buy-side matching with partial fills
 - [x] Unit tests (CTest)
 - [x] PostgreSQL + TimescaleDB setup with Docker Compose
-- [ ] Sell-side matching and order cancellation
+- [x] Sell-side matching and order cancellation
 - [ ] Benchmark: std::map vs. array price levels
 - [ ] Backtesting on historical data
 - [ ] Later: how news and social media relate to price moves
