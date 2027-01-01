@@ -57,8 +57,34 @@ namespace tickforge {
         if (order.quantity > 0) {           // ← 7. adım: döngüden SONRA
             add_order(order);
         }
-    } else {                                // ← Buy değilse (Sell)
-        add_order(order);                   // TODO: sell-side matching
+        
+    } else {
+
+        while (order.quantity > 0 && !bids_.empty() && bids_.begin()->first >= order.price) {
+            auto& queue = bids_.begin()->second; // ->second	O satırın kuyruğu. Hatırla: ->first = fiyat (23050), ->second = kuyruk ([ #40: 200 ])
+            Order& buyer = queue.front();
+
+            std::int64_t qty = std::min(order.quantity, buyer.quantity);
+            trades.push_back(Trade{buyer.id, order.id, buyer.price, qty});
+
+            order.quantity-= qty;
+            buyer.quantity-= qty;
+        
+            if (buyer.quantity == 0 ) {
+                queue.pop_front();
+
+            }
+            if (queue.empty()){ //Bu fiyattaki kuyruk boş mu? Hiç alıcı kalmadı mı?
+                bids_.erase(bids_.begin());
+            }
+
+
+        }
+
+
+        if (order.quantity > 0){
+            add_order(order);
+        }
     }
 
     return trades;                          // ← EN SONDA, her şeyin dışında

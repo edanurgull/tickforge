@@ -69,7 +69,41 @@ int main (){
         assert(book.best_bid() == 23075);
 
     }
+    
+        // Case 6: sell order fills fully across two bid levels
+    {
+        OrderBook book;
+        book.add_order(Order{40, Side::Buy, 23050, 200});
+        book.add_order(Order{41, Side::Buy, 23040, 150});
+        book.add_order(Order{42, Side::Buy, 23030, 300});
 
+        auto trades = book.submit(Order{50, Side::Sell, 23040, 250});
+
+        assert(trades.size() == 2);
+        assert(trades[0].buy_id == 40);
+        assert(trades[0].sell_id == 50);
+        assert(trades[0].price == 23050);
+        assert(trades[0].quantity == 200);   
+        assert(trades[1].buy_id == 41);
+        assert(trades[1].price == 23040);
+        assert(trades[1].quantity == 50);  
+        assert(book.best_bid() == 23040);     
+        assert(!book.best_ask().has_value());
+    }
+
+    // Case 7: sell order fills partially; the rest rests on the ask side
+    {
+        OrderBook book;
+        book.add_order(Order{40, Side::Buy, 23050, 200});
+        book.add_order(Order{41, Side::Buy, 23040, 150});
+        book.add_order(Order{42, Side::Buy, 23030, 300});
+
+        auto trades = book.submit(Order{60, Side::Sell, 23035, 400});
+
+        assert(trades.size() == 2);
+        assert(book.best_bid() == 23030);
+        assert(book.best_ask() == 23035);
+    }
       
 
 
